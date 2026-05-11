@@ -11,7 +11,7 @@ pipeline {
          }
          stage("Checkout from SCM") {
              steps {
-                     git branch: 'master', credentialsId: 'github', url: 'https://github.com/elkadn/a-reddit-clone-gitops.git'
+                     git branch: 'main', credentialsId: 'github', url: 'https://github.com/elkadn/a-reddit-clone-gitops.git'
              }
          }
          stage("Update the Deployment Tags") {
@@ -32,7 +32,7 @@ pipeline {
                     git commit -m "Updated Deployment Manifest"
                 """
                 withCredentials([gitUsernamePassword(credentialsId: 'github', gitToolName: 'Default')]) {
-                    sh "git push https://github.com/elkadn/a-reddit-clone-gitops.git master"
+                    sh "git push https://github.com/elkadn/a-reddit-clone-gitops.git main"
                 }
             }
          }
